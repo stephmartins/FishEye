@@ -12,9 +12,9 @@ export default function Home() {
           <h1 aria-label="Voici la liste de nos photographes"> Nos photographes </h1>
       </header>
 
-      <section role="liste des photographes">
+      <section aria-label="Liste des photographes">
           <Suspense fallback={<p>Chargement des photographes...</p>}>
-            <PhotographersList />
+            <PhotographersList/>
           </Suspense>
       </section>
 

@@ -18,7 +18,7 @@ export default async function PhotographersList() {
               <img
                   className={styles.photo}
                   src={`/images/assets/${photographer.portrait}`}
-                  alt={`Portrait de ${photographer.name}`}>
+                  alt={`Voir la galerie de ${photographer.name}`}>
               </img>
           </Link>
 

@@ -5,6 +5,7 @@ import MediasList from "@/components/medias-list/MediasList"
 import ContactModal from "@/components/contact-modal/ContactModal";
 import { Suspense } from "react"; 
 
+
 /*Ajouté pour résoudre une erreur*/
 export default function PhotographerPage({ params }) {
   return (
@@ -38,7 +39,7 @@ async function PhotographerContent({params}) {
         <Logo alt="Logo Fisheye - lien vers page d'accueil"/>
     </header>
 
-    <section className={styles.banner} aria-describedby="Présentation du photographe et accès au formulaire de contact">
+    <section className={styles.banner} aria-label="Présentation du photographe et accès au formulaire de contact">
 
         <div className={styles["banner-colonne1"]}>
 
@@ -61,7 +62,7 @@ async function PhotographerContent({params}) {
     </section>
 
 
-    <section className={styles["media-list"]} aria-describedby={`Liste des médias de ${photographer.name}`}>
+    <section className={styles["media-list"]} aria-label={`Liste des médias de ${photographer.name}`}>
 
         <MediasList photographer={photographer} medias={medias}/> {/*Props transmises à MediasList*/}
 
