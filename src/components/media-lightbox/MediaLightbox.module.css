@@ -6,6 +6,9 @@
   align-items: center;
   justify-content: center;
   background: transparent;
+  border: none;
+  padding: 0;
+  overflow: visible;
 }
 
 .content {
@@ -41,11 +44,6 @@
   cursor: pointer;
 }
 
-.content > button:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-
 .closeButton {
   top: 0;
   right: 0;
@@ -75,4 +73,20 @@ margin: 0.75rem 0 0;
 text-align: center;
 font-size: 24px;
 font-weight: 400;
+}
+
+/* Focus visible sur les boutons */
+.closeButton:focus-visible,
+.previousButton:focus-visible,
+.nextButton:focus-visible,
+.media:focus-visible {
+    outline: 3px solid #0066cc;
+    outline-offset: 4px;
+    z-index: 20;
+}
+
+/* Focus visible sur le lecteur vidéo */
+.media:focus-visible {
+    outline: 3px solid #0066cc;
+    outline-offset: 4px;
 }

@@ -1,63 +1,116 @@
-"use client"
-import { useState } from "react";
-import styles from "./Dropdown.module.css"
+"use client";
 
+import { useRef, useState } from "react";
+import styles from "./Dropdown.module.css";
 
-export default function Dropdown({selected, onSelect}) {
+export default function Dropdown({ selected, onSelect }) {
   const options = ["Popularité", "Date", "Titre"];
-
   const [isOpen, setIsOpen] = useState(false);
+  const triggerRef = useRef(null); /*Gestion du focus*/
+  const optionsRef = useRef([]); /*Pour permettre la gestion au clavier entre les options*/
 
-  const handleSelect = (option) => {
-    onSelect(option);
-    setIsOpen(false);
-  };
+  const closeDropdown = () => {
+  setIsOpen(false);
+  triggerRef.current?.focus(); /*redonne le focus au bouton après la fermeture du menu*/
+};
 
+  /*Le menu déroulant se ferme si une option est sélectionnée*/
+  const handleBlur = (event) => {
+  !event.currentTarget.contains(event.relatedTarget)
+    ? setIsOpen(false)
+    : undefined;
+};
+
+  /*Pour contrôle au clavier*/
+  const handleKeyDown = (event) => {
+  event.key === "Escape" && isOpen
+    ? closeDropdown() /*Si la touche echap est pressée et que le menu est ouvert, cela referme le menu*/
+    : event.key === "ArrowDown" && isOpen
+      ? (event.preventDefault(), optionsRef.current[0]?.focus()) /*Empêche le défilement et donne le focus au 1er bouton de la liste des options*/
+      : event.key === "ArrowUp" && isOpen
+        ? (
+            event.preventDefault(),
+            optionsRef.current[optionsRef.current.length - 1]?.focus() /*Focus sur l'option précédente*/
+          )
+        : undefined;
+};
+
+  
   return (
-    <div className={styles.dropdown}>
+    <div
+      className={styles["dropdown-banner"]}
+      onBlur={handleBlur}
+      onKeyDown={handleKeyDown}
+    >
+      <span id="filter-label" className={styles["dropdown-label"]}>
+        Trier par :
+      </span>
 
-          <label className={styles["dropdown-label"]}>
-              Trier par :
-          </label>
-<div className={styles["dropdown-open-3-options"]}>
-          {/* Bouton principal */}
-          <button
-            type="button"
-            className={`${styles["dropdown-button"]} ${
-            isOpen ? styles["dropdown-button-open"] : ""
-            }`}
+      <div className={styles["dropdown-control"]}>
+        <button
+          ref={triggerRef} /*Permet de rendre le focus au bouton après fermeture du menu (closeDropdown)*/
+          type="button"
+          className={styles["dropdown-button"]}
+          aria-labelledby="filter-label filter-value"
+          aria-expanded={isOpen}
+          aria-controls="filter-options"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          <span id="filter-value">{selected}</span>
+          <img
+            className={styles.fleche}
+            src={isOpen ? "/images/vector-haut.png" : "/images/vector-bas.png"}
+            alt=""
+          />
+        </button>
 
-            aria-haspopup="listbox" /*Ouvre la liste des options*/
-            aria-expanded={isOpen} /*Liste ouverte*/
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {selected}
-                <img
-                    className={styles.fleche}
-                    src={isOpen? "/images/vector-haut.png" : "/images/vector-bas.png"}
-                    alt="flèche de sélection">
-                </img>
-          </button>
-
-      {/* Liste déroulante */}
-      {isOpen && (
-        <ul className={styles["dropdown-list"]} role="listbox">
+        <div
+          id="filter-options"
+          className={styles["dropdown-list"]}
+          role="group" /*Groupe d'options*/
+          aria-label="Critères de tri disponibles"
+          hidden={!isOpen} /*Masque les options déroulantes lorsque le menu est fermé*/
+        >
           {options
-            .filter((option) => option !== selected)/*Rend invisible l'option déjà sélectionnée*/
-            .map((option) => (
-              <li
-                key={option}
-                role="option"
-                aria-selected="false" /*Etat de sélection*/
-                onClick={() => handleSelect(option)}
-              >
-                {option}
-              </li>
-            ))}
-        </ul>
-      )}
-      </div>
+  .filter((option) => option !== selected)
+  .map((option, index) => (
+    <button
+      key={option}
+      ref={(element) => {
+        optionsRef.current[index] = element;
+      }}
+      type="button"
+      className={styles["dropdown-option"]}
+      onClick={() => {
+        onSelect(option);
+        closeDropdown(); /*Ferme le menu si une option est sélectionnée*/
+      }}
+      onKeyDown={(event) => {
+        const currentIndex = optionsRef.current.indexOf(event.currentTarget);
 
+        event.key === "ArrowDown"
+          ? (
+              event.preventDefault(),
+              optionsRef.current[
+                (currentIndex + 1) % optionsRef.current.length /*Modulo : le résultat revient à 0 quand on arrive à la dernière option*/
+              ]?.focus()
+            )
+          : event.key === "ArrowUp"
+            ? (
+                event.preventDefault(),
+                optionsRef.current[
+                  (currentIndex - 1 + optionsRef.current.length) %
+                    optionsRef.current.length
+                ]?.focus()
+              )
+            : undefined;
+      }}
+    >
+      {option}
+    </button>
+  ))}
+        </div>
+      </div>
     </div>
   );
 }

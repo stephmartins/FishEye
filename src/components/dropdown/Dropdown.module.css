@@ -1,4 +1,4 @@
-.dropdown{
+.dropdown-banner{
   position: relative;
   display: flex;
   justify-content: flex-start;
@@ -14,73 +14,73 @@
   padding: 1em;
 }
 
-.dropdown-button {
-  width: 100%;
-  box-sizing: border-box;
+.dropdown-control {
+  position: relative;
+  width: 10.625em;
   height: 3.4504em;
+  font-size: 1.125em;
+  justify-content: flex-start;
+  align-content: center;
+  cursor: pointer;
+  z-index: 10;/*Position par rapport aux autres éléments de la page*/
+  
+}
 
+.dropdown-button {
   display: flex;
   align-items: center;
+  width: 100%;
+  height: 3.4504em;
   box-sizing: border-box;
-  padding-left: 0.8em;
-  background-color: #901c1c;
   border-radius: 0.313em;
   border: none;
+  background-color: #901c1c;
+  padding: 0 0.8em 0;
+  text-align: left;
   color: #ffffff;
   font-size: 1.125em;
   cursor: pointer;
 }
 
-.dropdown-open-3-options {
-  position: relative;
-  width: 10.625em;
-  display: flex;
-  align-items: center;
-    }
-
-.dropdown-button-open {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  }
-
-.fleche {
-  margin-left: auto;
-  margin-right: 0.3em;
-}
 
 .dropdown-list {
   position : absolute;
   top: 100%;
   left: 0;
-  color: #ffffff;
-  font-size: 1.125em;
   width: 100%;
+  height: auto;
   box-sizing: border-box;
-  margin: 0;
-  padding: 0 0.8em 0;
-
-  text-align: left;
-  list-style: none;
   background-color: #901c1c;
-  border: none;
-  border-bottom-left-radius: 0.313em;
-  border-bottom-right-radius: 0.313em;
-  box-sizing: border-box;
-  z-index: 10;/*Position par rapport aux autres éléments de la page*/
   box-shadow: 0px 4px 4px 0 rgba(0, 0, 0, 0.25);
-}
-
-.dropdown-list li {
-  padding: 0.8em 0;
   cursor: pointer;
-  border-top:0.1em solid #ffffff; /*ligne blanche séparatrice*/  
+  border: none;
+   }
+
+.dropdown-option {
+width: 100%;
+height: 3.4504em;
+padding: 0 0.8em 0;
+color: #ffffff;
+background-color: #901c1c;
+border-top:0.1em solid #ffffff; /*ligne blanche séparatrice*/ 
+cursor: pointer;
+font-size: 1.125em;
+text-align: left;
+border-bottom-left-radius: 0.313em;
+border-bottom-right-radius: 0.313em;
 }
 
-.dropdown-list li:hover {
-  background-color: transparent;
+.fleche {
+  margin-left: auto;
 }
 
-
-
+.dropdown-button:focus-visible,
+.dropdown-list:focus-visible,
+.dropdown-option:focus-visible
+ {
+    outline: 3px solid #0066cc;
+    outline-offset: 2px;
+    border-radius: 4px;
+ }
 
 

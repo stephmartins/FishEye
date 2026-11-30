@@ -1,57 +1,153 @@
 "use client"
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import styles from "./ContactModal.module.css"
 
 
 export default function ContactModal ({photographer}) {
  const [isOpen, setIsOpen] = useState(false);
-    return (
+ 
+ // Références pour gérer le focus
+    const triggerRef = useRef(null)
+    const closeRef = useRef(null)
+    const modalRef = useRef(null)
+
+    useEffect(() => {
+        return isOpen
+            ? (
+                closeRef.current?.focus(),
+
+                /* Gestion des touches clavier*/
+                document.addEventListener("keydown", handleKeyDown),
+
+                () => {
+                    document.removeEventListener("keydown", handleKeyDown)
+                    triggerRef.current?.focus()
+                }
+            )
+            : undefined
+
+        function handleKeyDown(event) {
+
+            /* Fermer avec Échap*/
+            event.key === "Escape"
+                ? setIsOpen(false)
+                : null
+
+            /* Gestion du focus avec Tab*/
+            event.key === "Tab"
+                ? (() => {
+                    const focusableElements =
+                        modalRef.current.querySelectorAll(
+                            'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+                        )
+
+                    const firstElement = focusableElements[0]
+                    const lastElement = focusableElements[focusableElements.length - 1]
+
+                    /* Maj + Tab sur le premier élément*/
+                    event.shiftKey && document.activeElement === firstElement
+                        ? (
+                            event.preventDefault(),
+                            lastElement.focus()
+                        )
+                        : null
+
+                    /* Tab sur le dernier élément*/
+                    !event.shiftKey && document.activeElement === lastElement
+                        ? (
+                            event.preventDefault(),
+                            firstElement.focus()
+                        )
+                        : null
+                })()
+                : null
+        }
+    }, [isOpen])
+
+ 
+ return (
    <>
       {/* Bouton d'ouverture */}
       <button
+            ref={triggerRef}
+            type="button"
             className={styles["bouton-contact"]}
             onClick={() => setIsOpen(true)}
+            aria-label={`Ouvrez pour contacter ${photographer.name}`}
+            aria-haspopup="dialog"
       >
             Contactez-moi
       </button>
 {/*Fermer la modale (possible avec la barre espace) - focus sur la croix de fermeture */} 
 
-
        {isOpen ? (
         <div className={styles.overlay}>
-          <div className={styles.modal}>
+          <div  
+                ref={modalRef}
+                className={styles.modal}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="contact-title"
+          >
 
             {/* Croix de fermeture */}
             <button
               type="button"
               className={styles.close}
               onClick={() => setIsOpen(false)}
-              aria-label="Fermer"
+              aria-label="Fermer le formulaire de contact"
             >
                 <img className={styles["croix-blanche"]}
                     src="/images/croix-blanche.png"
-                    alt="fermer la modale"
+                    alt=""
                 />
             </button>
     
-        <legend>
-            <div className={styles["contactez-moi"]}> Contactez-moi </div>
-            <div className={styles["photographer-name"]}>{photographer.name}</div>
-        </legend>
-
-<form method="post" action="">
+            <h2 id="contact-title" className={styles["contactez-moi"]}> Contactez-moi </h2>
+            
+            <div className={styles["photographer-name"]} aria-label="nom du photographe">{photographer.name}</div>
+        
+    <form
+        method="post"
+        action=""
+        aria-label={`formulaire de contact de {photographer.name}`}>
           
-            <label for="prénom">Prénom</label>
-                <input type="text" name="Quel est votre prénom ?" className={styles.prenom} required/>
+            <label htmlFor="prénom">Prénom</label>
+                <input 
+                    id="prenom"
+                    type="text"
+                    name="Quel est votre prénom ?"
+                    className={styles.prenom}
+                    required
+                />
             
-            <label for="nom">Nom</label>
-                <input type="text" name="Quel est votre nom ?" className={styles.nom} required/>
+            <label htmlFor="nom">Nom</label>
+                <input
+                     id="nom"
+                     type="text"
+                     name="Quel est votre nom ?"
+                     className={styles.nom}
+                     required
+                />
             
-            <label for="email">Email</label>
-                <input type="email" name="Quel est votre e-mail ?" className={styles.email} required />
+            <label htmlFor="email">Email</label>
+                <input
+                    id="email"
+                    type="email"
+                    name="Quel est votre e-mail ?"
+                    className={styles.email}
+                    required
+                />
             
-            <label for="message">Votre message</label>
-                <textarea type="text" name="Laissez-nous un message" className={styles.message} rows="5" required />
+            <label htmlFor="message">Votre message</label>
+                <textarea
+                    id="message"
+                    type="text"
+                    name="Laissez-nous un message"
+                    className={styles.message}
+                    rows="5"
+                    required
+                />
            
             <button 
                 type="submit"

@@ -102,3 +102,17 @@ cursor: pointer; /*main blanche survol souris*/
 justify-content: left;   
 }
 
+/* Focus visible au clavier sur les boutons */
+.bouton-contact:focus-visible,
+.close:focus-visible,
+.envoyer:focus-visible {
+    outline: 3px solid #0066cc;
+    outline-offset: 4px;
+}
+
+/* Focus visible sur les champs du formulaire */
+.modal input:focus-visible,
+.modal textarea:focus-visible {
+    outline: 3px solid #0066cc;
+    outline-offset: 2px;
+}

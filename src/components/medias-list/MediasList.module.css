@@ -33,34 +33,15 @@ font-size: 1em;
 font-weight: 400;
 }
 
-.price-like {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 0.2em;
-position : fixed;
-right: 8em;
-bottom: 0;
-background-color: #db8876;
-border-top-left-radius: 5px;
-border-top-right-radius: 5px;
-font-size: 1.5em;
-font-weight: 500;
-color: #000000;
-padding: 0.7em 1.2em;
-margin: 0;
-text-align: center;
-}
-
-.like-icon {
-  display: block;
-  padding: 0;
-  padding-right: 2em;
-  }
-
-  .media-open-button {
+.media-open-button {
   border: none;
   padding: 0;
   background: transparent;
   cursor: pointer;
+}
+
+.media-card :focus-visible {
+  outline: 3px solid #0066cc;
+  outline-offset: 2px;
+  border-radius: 4px;  
 }

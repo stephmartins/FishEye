@@ -9,6 +9,7 @@
 
 .like-icon {
     border: none;
+    cursor: pointer;
 }
 
 .like-button {

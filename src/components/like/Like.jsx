@@ -2,10 +2,12 @@
 import { useState } from "react";
 import styles from "./Like.module.css"
 
-/* Bouton like */
-export default function Like() {
-  const [count, setCount] = useState(0);
 
+/* Bouton like */
+export default function Like({ likes = 0 }) {
+
+  const [count, setCount] = useState(likes);
+  
   return (
     <div className={styles.like}>
 
@@ -14,8 +16,8 @@ export default function Like() {
         <button
           type="button"
           className={styles["like-button"]}
-          onClick={() => setCount(count+1)}
-          aria-label="Ajouter aux favoris"
+          onClick={() => setCount((prevCount) => prevCount +1)}
+          aria-label="Aimer ce média"
         >
         
         <img
