@@ -61,7 +61,9 @@ useEffect(() => {
     <div className={styles["medias-list"]}>
         {sortedMedias.map((media, index) => (
                
-         <div className={styles["media-card"]} key={media.id}>
+         <div
+              className={styles["media-card"]}
+              key={media.id}>
 
               <button
                   className={styles["media-open-button"]}
@@ -73,14 +75,13 @@ useEffect(() => {
                       <img
                         className={styles.media}
                         src={`/images/assets/${media.image}`}
-                        alt={media.title}
+                        alt=""
                       />
                   ) : media.video ? (
                       <video
                         className={styles.media}
                         src={`/images/assets/${media.video}`}
                         preload="metadata"
-                        aria-hidden="true"
                       />
                   ) : null}
 
