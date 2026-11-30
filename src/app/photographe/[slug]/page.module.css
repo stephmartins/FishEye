@@ -28,7 +28,7 @@ margin-bottom: 0;
 line-height: 1; /*Pour réduire l'espace vertical entre le nom et city/country*/
 }
 
-.city, .country {
+.city-country {
 font-size: 1.938em;
 grid-row: 2;
 }
@@ -57,7 +57,31 @@ grid-row: 3;
   text-align: center;
 }
 
-
 .media-list{
   justify-content: center;
+}
+
+.price-like {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.2em;
+position : fixed;
+right: 8em;
+bottom: 0;
+background-color: #db8876;
+border-top-left-radius: 5px;
+border-top-right-radius: 5px;
+font-size: 1.5em;
+font-weight: 500;
+color: #000000;
+padding: 0.7em 1.2em;
+margin: 0;
+text-align: center;
+}
+
+.like-icon {
+  display: inline-block;
+  padding: 0;
+  padding-right: 2em;
 }

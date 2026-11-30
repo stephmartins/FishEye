@@ -9,12 +9,15 @@ export default function Home() {
 
       <header>
           <Logo/>
-          <h1> Nos photographes </h1>
+          <h1 aria-label="Voici la liste de nos photographes"> Nos photographes </h1>
       </header>
 
-      <Suspense fallback={<p>Chargement des photographes...</p>}>
-        <PhotographersList />
-      </Suspense>
+      <section role="liste des photographes">
+          <Suspense fallback={<p>Chargement des photographes...</p>}>
+            <PhotographersList />
+          </Suspense>
+      </section>
+
     </main>
   );
 }
