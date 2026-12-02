@@ -14,7 +14,7 @@ export default async function PhotographersList() {
                
          <div className={styles.photographer} key={photographer.id}>
 
-          <Link href={`/photographe/${photographer.name.toLowerCase().replaceAll(" ","-")}`}>
+          <Link className={styles["photographer-link"]} href={`/photographe/${photographer.name.toLowerCase().replaceAll(" ","-")}`}>
               <img
                   className={styles.photo}
                   src={`/images/assets/${photographer.portrait}`}
@@ -24,7 +24,7 @@ export default async function PhotographersList() {
 
           <h2 className={styles.name}>{photographer.name}</h2>
 
-          <p className={styles.city} >{photographer.city}, {photographer.country}</p>
+          <p className={styles["city-country"]} >{photographer.city}, {photographer.country}</p>
 
           <p className={styles.tagline}>{photographer.tagline}</p>
 

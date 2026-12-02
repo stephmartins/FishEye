@@ -11,7 +11,7 @@ export default function Like({ likes = 0 }) {
   return (
     <div className={styles.like}>
 
-        <span className={styles.count}>{count}</span>
+        <span>{count}</span>
 
         <button
           type="button"

@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react"
 import styles from "./ContactModal.module.css"
 
 
-export default function ContactModal ({photographer}) {
+export default function ContactModal ({photographer, className=""}) {
  const [isOpen, setIsOpen] = useState(false);
  
  // Références pour gérer le focus
@@ -11,16 +11,16 @@ export default function ContactModal ({photographer}) {
     const closeRef = useRef(null)
     const modalRef = useRef(null)
 
+    /* Gestion des touches clavier*/
     useEffect(() => {
         return isOpen
             ? (
-                closeRef.current?.focus(),
-
-                /* Gestion des touches clavier*/
-                document.addEventListener("keydown", handleKeyDown),
+                closeRef.current?.focus(), /*Focus sur croix de fermeture*/
+                
+                document.addEventListener("keydown", handleKeyDown), /*Ecoute touches clavier*/
 
                 () => {
-                    document.removeEventListener("keydown", handleKeyDown)
+                    document.removeEventListener("keydown", handleKeyDown) /*Retire l'écouteur clavier et remet le focus sur l'élément qui a déclenché l'ouverture.*/
                     triggerRef.current?.focus()
                 }
             )
@@ -33,7 +33,7 @@ export default function ContactModal ({photographer}) {
                 ? setIsOpen(false)
                 : null
 
-            /* Gestion du focus avec Tab*/
+            /* Gestion du focus avec Tab.*/
             event.key === "Tab"
                 ? (() => {
                     const focusableElements =
@@ -59,7 +59,7 @@ export default function ContactModal ({photographer}) {
                             firstElement.focus()
                         )
                         : null
-                })()
+                })() /*"()" final=exécution immédiate*/
                 : null
         }
     }, [isOpen])
@@ -71,15 +71,15 @@ export default function ContactModal ({photographer}) {
       <button
             ref={triggerRef}
             type="button"
-            className={styles["bouton-contact"]}
+            className={`${styles["bouton-contact"]} ${className}`}
             onClick={() => setIsOpen(true)}
             aria-label={`Ouvrez pour contacter ${photographer.name}`}
             aria-haspopup="dialog"
       >
             Contactez-moi
       </button>
-{/*Fermer la modale (possible avec la barre espace) - focus sur la croix de fermeture */} 
 
+    {/*Fermer la modale (possible avec la barre espace) - focus sur la croix de fermeture */} 
        {isOpen ? (
         <div className={styles.overlay}>
           <div  

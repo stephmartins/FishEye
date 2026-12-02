@@ -37,7 +37,7 @@ font-weight: 400;
 color: #D3573C; 
 }
 
-.city, .country {
+.city-country {
 font-size: 0.813em;
 }
 
@@ -51,7 +51,12 @@ font-size: 0.563em;
 color: #757575;
 }
 
-.photo :focus-visible {
+.photographer-link {
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.photographer-link:focus-visible {
    outline: 3px solid #0066cc;
    outline-offset: 2px;
    border-radius: 4px; 

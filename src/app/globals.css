@@ -54,8 +54,7 @@ header {
 
 header h1 {
   font-weight: 400;
-  justify-items: flex-end;
- }
+}
 
 /*Pour les grands écrans, passage du container header en grid pour alignement vertical du logo et du titre avec les présentations des photographes*/
 @media (min-width: 60em) {
@@ -83,7 +82,6 @@ header h1 {
 main{
   margin: 1em auto;
   width: 70%;
-  height: auto;
   color: #901c1c;
   text-align: center;
 }

@@ -6,7 +6,6 @@
  }
 
  .dropdown-label {
-  align-items: flex-start;
   white-space: nowrap;
   color: #000000 ;
   font-size: 1.125em;
@@ -19,11 +18,8 @@
   width: 10.625em;
   height: 3.4504em;
   font-size: 1.125em;
-  justify-content: flex-start;
-  align-content: center;
   cursor: pointer;
   z-index: 10;/*Position par rapport aux autres éléments de la page*/
-  
 }
 
 .dropdown-button {
@@ -48,7 +44,6 @@
   top: 100%;
   left: 0;
   width: 100%;
-  height: auto;
   box-sizing: border-box;
   background-color: #901c1c;
   box-shadow: 0px 4px 4px 0 rgba(0, 0, 0, 0.25);
@@ -75,7 +70,6 @@ border-bottom-right-radius: 0.313em;
 }
 
 .dropdown-button:focus-visible,
-.dropdown-list:focus-visible,
 .dropdown-option:focus-visible
  {
     outline: 3px solid #0066cc;
@@ -83,4 +77,10 @@ border-bottom-right-radius: 0.313em;
     border-radius: 4px;
  }
 
-
+/*Colonnes et lignes adaptables à la largeur de l'écran*/
+@media (max-width: 64.5em) {
+  .dropdown-banner {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  }
+}

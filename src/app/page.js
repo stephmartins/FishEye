@@ -13,9 +13,13 @@ export default function Home() {
       </header>
 
       <section aria-label="Liste des photographes">
+
           <Suspense fallback={<p>Chargement des photographes...</p>}>
+
             <PhotographersList/>
+
           </Suspense>
+          
       </section>
 
     </main>

@@ -3,7 +3,8 @@ import Logo from "@/components/logo/Logo";
 import styles from "./page.module.css";
 import MediasList from "@/components/medias-list/MediasList"
 import ContactModal from "@/components/contact-modal/ContactModal";
-import { Suspense } from "react"; 
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
 
 
 /*Ajouté pour résoudre une erreur*/
@@ -19,10 +20,14 @@ async function PhotographerContent({params}) {
 
     const { slug } = await params;
     const photographers = await prisma.photographer.findMany();
-
     const photographer = photographers.find(
     (photographer) => photographer.name.toLowerCase().replaceAll(" ", "-") === slug
     );
+
+     {/* Affiche la page 404 (message d'erreur personnalisé) si le slug ne correspond à aucun photographe*/}
+        if (!photographer) {
+        notFound();
+    }
 
     const medias = await prisma.media.findMany({
         where: { photographerId: photographer.id },
@@ -31,9 +36,10 @@ async function PhotographerContent({params}) {
     /*Pour total des Likes dans rectangle en bas à droite*/
     const totalLikes = medias.reduce((total, media) => total + media.likes, 0);
 
+   
     return(
 
-<main className="photographer-page">
+<main className={styles["photographer-page"]}>
 
     <header className={styles.logo}>
         <Logo alt="Logo Fisheye - lien vers page d'accueil"/>
@@ -51,7 +57,7 @@ async function PhotographerContent({params}) {
        
        </div>
         
-       <ContactModal photographer={photographer}/>
+       <ContactModal className={styles["bouton-contact"]}photographer={photographer}/>
 
        <img
             className={styles.photo}
@@ -62,7 +68,7 @@ async function PhotographerContent({params}) {
     </section>
 
 
-    <section className={styles["media-list"]} aria-label={`Liste des médias de ${photographer.name}`}>
+    <section aria-label={`Liste des médias de ${photographer.name}`}>
 
         <MediasList photographer={photographer} medias={medias}/> {/*Props transmises à MediasList*/}
 

@@ -1,7 +1,6 @@
 .medias-list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    justify-content: center;
     justify-items: center;
     margin-top: 2em;
   }
@@ -13,7 +12,6 @@ border: none;
 }
 
 .media {
-    justify-items: center;
     object-fit: cover;
     border-radius: 5px;
     border: none;
@@ -45,3 +43,24 @@ font-weight: 400;
   outline-offset: 2px;
   border-radius: 4px;  
 }
+
+/*Colonnes et lignes adaptables à la largeur de l'écran*/
+@media (max-width: 64.5em) {
+  .medias-list {
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: center;
+    justify-items: center;
+    margin-top: 1.5em;
+  }
+
+  }
+
+  @media (max-width: 33.75em) {
+  .medias-list {
+    grid-template-columns: 1fr;
+    justify-content: center;
+    justify-items: center;
+    margin-top: 1.5em;
+  }
+
+  }
